@@ -1,0 +1,1167 @@
+@import url("https://fonts.googleapis.com/css2?family=Martian+Mono:wght@100..800&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Outfit:wght@100..900&family=Public+Sans:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
+/* --- GLOBAL --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: Rubik, Helvetica, sans-serif;
+  background-color: #f9f9f9;
+}
+
+/* ===== HEADER ===== */
+#main-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #5338c6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* --- Top Section --- */
+#main-header .top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 25px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+header.scrolled {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.logo img {
+  height: 35px;
+}
+
+/* ===== SEARCH BAR ===== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 10px;
+  padding: 6px 10px;
+  width: 45%;
+  color: #333;
+  gap: 10px;
+  min-width: 250px;
+}
+
+.search-bar select,
+.search-bar input {
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 14px;
+  color: #333;
+}
+
+.search-bar select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f3f3f3;
+  cursor: pointer;
+}
+
+.search-bar input {
+  flex: 1;
+}
+
+/* ===== DESKTOP LINKS ===== */
+nav.desktop-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+nav.desktop-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.3s;
+}
+
+nav.desktop-links a:hover {
+  opacity: 0.8;
+}
+
+nav.desktop-links .btn {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+nav.desktop-links .free-tag {
+  font-weight: 600;
+  font-size: 11px;
+  color: #fff;
+  background-color: #ff3b3b;
+  border-radius: 5px;
+  padding: 5px 7px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  display: inline-block;
+  position: relative;
+  top: -1px; /* fine-tune vertical alignment */
+}
+
+nav.desktop-links .dropdown {
+  display: none !important;
+}
+
+/* ===== PROFILE MENU ===== */
+.profile-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: #5e3fe0;
+  border-radius: 50px;
+  padding: 6px 10px;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #5e3fe0;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== SIDEBAR ===== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 2500;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -280px;
+  width: 260px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.2);
+  transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 2600;
+}
+
+.sidebar.active {
+  right: 0;
+}
+
+.close-btn {
+  align-self: flex-end;
+  font-size: 22px;
+  cursor: pointer;
+  color: #333;
+}
+
+.sidebar h2 {
+  font-size: 18px;
+  color: #5e3fe0;
+  text-align: center;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.sidebar nav a {
+  color: #5e3fe0;
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.login-btn {
+  background: #cf4f4f;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-btn:hover {
+  background: black;
+}
+
+/* ===== MOBILE FIX ===== */
+@media (max-width: 900px) {
+  /* header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 10px;
+      } */
+
+  .logo {
+    flex: 1 1 100%;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .search-bar {
+    order: 2;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  nav.desktop-links {
+    order: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .profile-menu {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .sidebar {
+    width: 280px;
+    padding: 25px 20px;
+  }
+
+  .sidebar nav a {
+    font-size: 16px;
+    gap: 10px;
+    border: none;
+    padding: 10px 0;
+  }
+
+  .sidebar h2 {
+    margin-top: 5px;
+  }
+
+  .sidebar nav a sup {
+    background: red;
+    color: white;
+    font-size: 8px;
+    padding: 2px 3px;
+    border-radius: 4px;
+  }
+}
+
+.mobile-dropdown {
+  margin-top: 20px;
+}
+
+.mobile-dropdown button {
+  width: 100%;
+  background: #f5f5f5;
+  border: none;
+  padding: 10px;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 5px;
+}
+
+.mobile-dropdown-content {
+  display: none;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #ddd;
+  margin-top: 5px;
+  border-radius: 5px;
+}
+
+.mobile-dropdown-content.show {
+  display: flex;
+}
+
+.mobile-dropdown-content a {
+  padding: 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+.mobile-dropdown-content a:hover {
+  background: #f0f0f0;
+}
+
+/* --- FILTER BAR --- */
+.filter-bar {
+  position: sticky;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #fff;
+  padding: 15px 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  justify-content: center;
+  top: 0;
+  z-index: 10;
+}
+
+/* --- FILTER BAR SELECTS (Improved Design + Animation) --- */
+.filter-bar select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: #fff
+    url("data:image/svg+xml;utf8,<svg fill='%237b61ff' height='12' viewBox='0 0 24 24' width='12' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>")
+    no-repeat right 12px center;
+  background-size: 14px;
+  padding: 10px 40px 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  animation: fadeSlideUp 0.6s ease both;
+}
+
+/* Hover */
+.filter-bar select:hover {
+  border-color: #b6a8ff;
+  box-shadow: 0 4px 12px rgba(123, 97, 255, 0.15);
+  transform: translateY(-2px);
+  background-color: #faf9ff;
+}
+
+/* Focus */
+.filter-bar select:focus {
+  border-color: #5338c6;
+  box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.25);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* Animation for dropdown appearance */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- MOBILE FILTER BUTTON --- */
+.filter-btn-mobile {
+  display: none;
+  background: linear-gradient(135deg, #5338c6, #6a50ff);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn-mobile.hide {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+
+/* --- RIGHT SLIDE FILTER PANEL (MOBILE) --- */
+.filter-panel {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 80%;
+  max-width: 320px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  border-radius: 12px 0 0 12px;
+  z-index: 9999;
+  transition: right 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-panel.active {
+  right: 0;
+}
+
+.filter-panel select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.filter-panel .close-btn {
+  align-self: flex-end;
+  background: #f1f1f1;
+  border: none;
+  color: #333;
+  font-size: 18px;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+/* --- OVERLAY (for background dim) --- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+  z-index: 999;
+}
+
+/* --- CONTAINER --- */
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.container h2 {
+  font-size: 1.6rem;
+  color: #1a1a1a;
+  margin-bottom: 5px;
+}
+
+/* --- COUNT & SORT --- */
+.count-sort {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.count-sort select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.count-sort select:focus {
+  border-color: #7b61ff;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 2;
+  transition: 0.2s;
+}
+
+.slider-btn:hover {
+  background: rgba(243, 242, 242, 0.8);
+}
+
+.prev {
+  left: 10px;
+}
+
+.next {
+  right: 10px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 5;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dot.active {
+  background: #fff;
+}
+
+/* --- MAIN GRID --- */
+.main-section {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .main-section {
+    grid-template-columns: 1fr;
+  }
+
+  .owner-card {
+    position: static !important;
+    width: 100%;
+    top: auto;
+  }
+}
+
+/* --- RENT PROPERTY CARD --- */
+.rent-property-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 950px;
+  width: 100%;
+  transition: 0.3s;
+  margin: 0 auto 25px;
+}
+
+.rent-property-card {
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  padding: 20px 20px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.rent-property-image {
+  position: relative;
+  flex: 0 0 38%;
+  min-width: 260px;
+  height: 250px;
+  overflow: hidden;
+}
+
+.rent-property-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+.rent-property-image img.active {
+  display: block;
+}
+
+.rent-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #00a884;
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.rent-new {
+  position: absolute;
+  top: 10px;
+  left: 90px;
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.rent-heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 18px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.rent-time-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.rent-property-content {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rent-property-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+  margin: 0;
+}
+
+.rent-property-location {
+  font-size: 14px;
+  color: #777;
+  margin: 4px 0 10px;
+}
+
+/* --- PRICE + DETAILS --- */
+.rent-price-details {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.rent-price-box,
+.rent-detail-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rent-price-box h2 {
+  font-size: 20px;
+  color: #111;
+  font-weight: 700;
+  margin: 0;
+}
+
+.rent-price-box a {
+  font-size: 13px;
+  color: #6a50ff;
+  text-decoration: none;
+  border-bottom: 1px dashed #6a50ff;
+  width: fit-content;
+}
+
+.rent-detail-box h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+.rent-detail-box p {
+  margin: 0;
+  font-size: 13px;
+  color: #777;
+}
+
+.rent-divider {
+  width: 1px;
+  background: #ddd;
+  height: 36px;
+}
+
+.rent-amenities {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 12px;
+}
+/* Add space between property cards + similar sections */
+.rent-property-card,
+.rent-similar-section {
+  margin-bottom: 25px;
+}
+
+/* --- BUILDER INFO --- */
+.rent-builder-section {
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.rent-builder-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rent-builder-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #f4f4f4;
+  padding: 4px;
+}
+
+.rent-builder-info h4 {
+  font-size: 14px;
+  margin: 0;
+  color: #222;
+}
+
+.rent-builder-info .rent-sub {
+  font-size: 12px;
+  color: #888;
+}
+
+.rent-contact-btn {
+  background: #5535ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.rent-contact-btn:hover {
+  background: #4525e0;
+}
+
+/* --- SIMILAR SECTION --- */
+.rent-similar-section {
+  border-top: 1px solid #eee;
+  padding: 16px 24px 20px;
+  background: #fff;
+  border-radius: 15px;
+}
+
+.rent-similar-section h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.rent-similar-list {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+  transition: all 0.3s ease;
+}
+
+.rent-similar-list:active {
+  cursor: grabbing;
+}
+
+.rent-similar-list::-webkit-scrollbar {
+  display: none;
+}
+
+.rent-similar-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  flex: 0 0 260px;
+  overflow: hidden;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.rent-similar-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.rent-similar-img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+}
+
+.rent-similar-info {
+  padding: 12px 14px;
+}
+
+.rent-similar-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+  margin: 0 0 4px;
+}
+
+.rent-similar-info h5 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+  margin: 0 0 4px;
+}
+
+.rent-similar-info p {
+  font-size: 13px;
+  color: #777;
+  margin: 0;
+}
+
+.rent-arrow-icon {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  background: #f2f2f2;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #444;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .rent-property-card {
+    flex-direction: column;
+  }
+
+  .rent-property-image {
+    height: 200px;
+  }
+
+  .rent-property-content {
+    padding: 16px;
+  }
+
+  .rent-price-details {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .rent-divider {
+    display: none;
+  }
+
+  .rent-builder-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rent-contact-btn {
+    width: 100%;
+  }
+}
+
+/* --- FEATURED RENT SIDEBAR --- */
+.rent-sidebar {
+  width: 350px;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 100%;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+}
+
+.rent-sidebar h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: #666;
+}
+
+.rent-featured-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rent-featured-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  padding: 10px;
+}
+
+.rent-featured-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.rent-featured-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.rent-featured-info {
+  flex: 1;
+}
+
+.rent-featured-price {
+  font-size: 18px;
+  font-weight: 500;
+  color: #2b2b2b;
+}
+
+.rent-featured-info h4 {
+  margin: 4px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+.rent-featured-info p {
+  font-size: 14px;
+  color: #777;
+}
+
+.rent-featured-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.rent-featured-bottom img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.rent-featured-bottom span {
+  font-size: 13px;
+  color: #555;
+}
+
+/* --- Arrow Buttons --- */
+.rent-arrow-btn {
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.rent-arrow-btn:hover {
+  background: #f0f0f0;
+}
+
+.left-btn {
+  position: absolute;
+  left: -20px;
+  top: 50%;
+}
+
+.right-btn {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+}
+
+.rent-featured-top {
+  position: relative;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .rent-sidebar {
+    width: 100%;
+    box-shadow: none;
+    background: none;
+    padding: 10px;
+  }
+
+  .rent-featured-card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .rent-featured-img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .rent-owner-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .rent-owner-img {
+    width: 70px;
+  }
+}
+/* --- MOBILE LAYOUT --- */
+@media (max-width: 768px) {
+  .property-card {
+    flex-direction: column;
+  }
+
+  .property-image {
+    width: 100%;
+    height: 200px;
+  }
+
+  .property-content {
+    padding: 14px;
+  }
+
+  .price-section {
+    gap: 20px;
+    font-size: 13px;
+  }
+
+  .builder-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .contact-btn {
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+  }
+  .main-section {
+    gap: 15px;
+  }
+
+  /* ✅ FIX: show “Listed By” dropdown on mobile */
+  .filter-bar select:nth-child(n + 4) {
+    display: inline-block;
+  }
+
+  .filter-bar select:nth-child(n + 3):not(:nth-child(4)) {
+    display: none;
+  }
+
+  .filter-btn-mobile {
+    display: inline-block;
+  }
+  .container h2 {
+    font-size: 1.4rem;
+  }
+  /* nav.desktop-links .btn{
+      padding: 5px 5px;
+    } */
+  nav.desktop-links a {
+    font-size: 14px;
+  }
+}
+
+
+/* --- OWNER SIDEBAR --- */
+    .owner-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 100px;
+      z-index: 5;
+      gap: 20px;
+    }
+
+    .owner-card h4 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .owner-card p {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .owner-card a {
+      color: #6a50ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .owner-card a:hover {
+      text-decoration: underline;
+    }
+
+    .owner-img {
+      width: 90px;
+      flex-shrink: 0;
+      align-self: center;
+    }

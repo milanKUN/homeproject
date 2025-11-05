@@ -1,0 +1,30 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /home_project/
+
+    # Redirect Trailing Slashes...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+    # Remove index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
+
+
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+
+#     # Set correct base (adjust only if home_project is a subfolder of public_html)
+#     RewriteBase /
+
+#     # Redirect Trailing Slashes (skip real directories)
+#     RewriteCond %{REQUEST_FILENAME} !-d
+#     RewriteRule ^(.+)/$ $1 [L,R=301]
+
+#     # Remove index.php from URL
+#     RewriteCond %{REQUEST_FILENAME} !-f
+#     RewriteCond %{REQUEST_FILENAME} !-d
+#     RewriteRule ^(.*)$ index.php/$1 [L]
+# </IfModule>

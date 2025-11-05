@@ -1,0 +1,269 @@
+/* ---------- Common Container ---------- */
+    .broker-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 30px 20px;
+
+    }
+
+    /* ---------- Top Agent Info ---------- */
+    .broker-top-header {
+      background: #fff5f0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .broker-title {
+      margin: 0;
+      font-size: 20px;
+      color: #333;
+    }
+
+    .broker-badges span {
+      display: inline-block;
+      margin-right: 10px;
+      font-size: 13px;
+      color: #333;
+      margin-top: 5px;
+    }
+
+    .broker-badge {
+      background: #ff7043;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* ---------- Sticky Tabs ---------- */
+    .broker-tabs {
+      position: sticky;
+  top: 80px; /* Adjust based on your header height */
+  background: #fff5f0;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  z-index: 999; /* slightly below header’s z-index if header is higher */
+    }
+ 
+
+    .broker-tabs-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 5px 20px; /* ✅ Added your requested spacing */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      
+    }
+
+    .broker-tabs-left {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .broker-tab {
+      background: none;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #666;
+      transition: 0.2s;
+    }
+
+    .broker-tab:hover {
+      color: #000;
+    }
+
+    .broker-tab.broker-active {
+      color: #000;
+      border-bottom: 2px solid #00c271;
+    }
+
+    .broker-contact-btn {
+      background: #00c271;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .broker-contact-btn:hover {
+      background: #00a861;
+    }
+
+    /* ---------- About Agent Section ---------- */
+    .broker-about {
+      background: #fafafa;
+    }
+
+    .broker-agent-info {
+  display: flex;
+  align-items: flex-start; /* aligns items from the top */
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.broker-avatar {
+  background: #fdbb84;
+  color: white;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.broker-details {
+  flex: 1; /* takes remaining space */
+  min-width: 200px;
+}
+
+.broker-areas {
+  flex: 1;
+  min-width: 200px;
+}
+
+.broker-details h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.broker-details p {
+  margin: 2px 0;
+}
+
+.broker-details p strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.broker-areas h4 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.broker-areas .broker-area {
+  background: #ffe0cc;
+  margin-top: 5px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  margin-right: 5px;
+  display: inline-block;
+}
+
+    /* ---------- Properties Section ---------- */
+    .broker-properties-title {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .broker-subtabs {
+      display: flex;
+      gap: 15px;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+    }
+
+    .broker-subtabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .broker-subtab {
+      background: none;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #555;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+
+    .broker-subtab:hover {
+      color: #000;
+    }
+
+    .broker-subtab.broker-active {
+      border-bottom: 2px solid #00c271;
+      color: #000;
+    }
+
+    .broker-properties-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .broker-property-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .broker-property-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .broker-property-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .broker-property-card h4 {
+      margin: 10px;
+      font-size: 16px;
+    }
+
+    .broker-property-card p {
+      margin: 5px 10px;
+      color: #555;
+    }
+
+    /* ---------- Mobile Responsive ---------- */
+    @media (max-width: 600px) {
+      .broker-tabs-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+      }
+
+      .broker-tabs-left {
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+
+      .broker-tab {
+        padding: 6px 8px;
+        font-size: 13px;
+      }
+
+      .broker-contact-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+        border-radius: 4px;
+        flex-shrink: 0;
+      }
+    }

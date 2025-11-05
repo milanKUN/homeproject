@@ -1,0 +1,127 @@
+  /* ---------- Broker Plan Section ---------- */
+    .broker-plan-container {
+      max-width: auto;
+      margin: 60px auto;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .broker-plan-title {
+      font-size: 1.8rem;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    /* ---------- Plans Wrapper ---------- */
+    .broker-plans-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    /* ---------- Plan Card ---------- */
+    .broker-plan-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 40px 20px;
+      text-align: center;
+      flex: 1 1 300px;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .broker-plan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .broker-plan-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .broker-plan-card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .broker-plan-price-wrapper {
+      margin: 15px 0;
+    }
+
+    .broker-plan-original-price {
+      font-size: 1rem;
+      color: #999;
+      text-decoration: line-through;
+      display: block;
+    }
+
+    .broker-plan-discounted-price {
+      font-size: 2rem;
+      color: #0d00ff;
+      font-weight: 700;
+      margin: 5px 0;
+    }
+
+    .broker-plan-duration {
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    .broker-plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+      text-align: left;
+      display: inline-block;
+    }
+
+    .broker-plan-features li {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .broker-plan-features li::before {
+      content: "◆";
+      color: #0d00ff;
+      position: absolute;
+      left: 0;
+      font-size: 1.2rem;
+    }
+
+    .broker-plan-subscribe-btn {
+      background-color: #0d00ff;
+      border: none;
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: auto;
+    }
+
+    .broker-plan-subscribe-btn:hover {
+      background-color: #0056b3;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .broker-plans-wrapper {
+        flex-direction: column;
+        align-items: center;
+      }
+      .broker-plan-card {
+        max-width: 100%;
+      }
+    }

@@ -1,0 +1,258 @@
+/* ABOUT HERO SECTION */
+.news-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 8%;
+  min-height: 10vh;
+  background: linear-gradient(180deg, #4a2ccf 0%, #1b0b75 100%);
+  color: #fff;
+  border-radius: 0 0 80px 80px;
+}
+
+.news-hero-content {
+  max-width: 700px;
+}
+
+.news-hero-title {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.news-breadcrumb {
+  font-size: 0.95rem;
+  color: #dcdcdc;
+  margin-top: 8px;
+}
+
+.news-breadcrumb a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.news-breadcrumb a:hover {
+  color: #ffd700;
+}
+
+.news-breadcrumb span {
+  margin: 0 6px;
+  color: #b3b3b3;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 992px) {
+  .news-hero-title {
+    font-size: 2rem;
+  }
+  .news-hero {
+    padding: 20px 6%;
+  }
+}
+
+@media (max-width: 600px) {
+  .news-hero-title {
+    font-size: 1.5rem;
+  }
+  .news-breadcrumb {
+    font-size: 0.8rem;
+  }
+}
+
+
+/* ======= news section code ==============*/
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+
+    .main-content {
+      flex: 3;
+    }
+
+    .sidebar-articles {
+      flex: 1;
+    }
+
+    .articles-card {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 1.5rem;
+    }
+
+    .articles-img {
+      position: relative;
+      flex: 1;
+    }
+
+    .articles-img img {
+      width: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .category {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #000;
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
+
+    .articles-text {
+      flex: 2;
+    }
+
+    .articles-text h2 {
+      font-size: 1.25rem;
+      margin: 0.4rem 0;
+    }
+
+    .articles-text p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .meta {
+      color: #777;
+      font-size: 0.85rem;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin-top: 0.6rem;
+      color: #1100cc;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .read-more:hover {
+      text-decoration: underline;
+    }
+
+    /* Sidebar */
+    .feedback-box {
+      background: #000;
+      color: #fff;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .feedback-box a {
+      color: #fff;
+      font-weight: 600;
+      display: block;
+      margin-top: 0.4rem;
+    }
+
+    .sidebar-links ul,
+    .language-box ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .sidebar-links li,
+    .language-box li {
+      margin-bottom: 0.4rem;
+    }
+
+    .sidebar-links a {
+      color: #0014cc;
+      text-decoration: none;
+    }
+
+    .sidebar-links a:hover {
+      text-decoration: underline;
+    }
+
+    .language-box h3,
+    .sidebar-links h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 0.3rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .articles-card {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+    }
+
+    /* Optional: Sticky sidebar */
+    @media (min-width: 993px) {
+      .sidebar-articles {
+        top: 20px;
+        align-self: flex-start;
+      }
+    }
+
+
+    /* --- Social Media Sidebar --- */
+.social-bar {
+  position: fixed;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+}
+
+.social-bar a {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-bar a.facebook {
+  background-color: #1877f2;
+}
+
+.social-bar a.instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+.social-bar a.linkedin {
+  background-color: #0077b5;
+}
+
+
+.social-bar a:hover {
+  transform: scale(1.1);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
